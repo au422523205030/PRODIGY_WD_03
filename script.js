@@ -4,57 +4,62 @@ const restartBtn = document.getElementById("restart");
 
 let currentPlayer = "X";
 let gameActive = true;
+
 let board = ["", "", "", "", "", "", "", "", ""];
 
 const winningConditions = [
-    [0, 1, 2],
-    [3, 4, 5],
-    [6, 7, 8],
-    [0, 3, 6],
-    [1, 4, 7],
-    [2, 5, 8],
-    [0, 4, 8],
-    [2, 4, 6]
+    [0,1,2],
+    [3,4,5],
+    [6,7,8],
+    [0,3,6],
+    [1,4,7],
+    [2,5,8],
+    [0,4,8],
+    [2,4,6]
 ];
 
-function handleCellClick(event) {
-    const cell = event.target;
-    const index = cell.dataset.index;
+function handleCellClick() {
 
-    if (board[index] !== "" || !gameActive) {
+    const index = this.getAttribute("data-index");
+
+    if(board[index] !== "" || !gameActive){
         return;
     }
 
     board[index] = currentPlayer;
-    cell.textContent = currentPlayer;
+    this.textContent = currentPlayer;
 
     checkWinner();
 }
 
-function checkWinner() {
+function checkWinner(){
+
     let roundWon = false;
 
-    for (let condition of winningConditions) {
-        const [a, b, c] = condition;
+    for(let condition of winningConditions){
 
-        if (
-            board[a] &&
-            board[a] === board[b] &&
-            board[a] === board[c]
-        ) {
+        const a = board[condition[0]];
+        const b = board[condition[1]];
+        const c = board[condition[2]];
+
+        if(a === "" || b === "" || c === ""){
+            continue;
+        }
+
+        if(a === b && b === c){
             roundWon = true;
             break;
         }
     }
 
-    if (roundWon) {
+    if(roundWon){
         statusText.textContent = `Player ${currentPlayer} Wins!`;
         gameActive = false;
         return;
     }
 
-    if (!board.includes("")) {
-        statusText.textContent = "It's a Draw!";
+    if(!board.includes("")){
+        statusText.textContent = "Game Draw!";
         gameActive = false;
         return;
     }
@@ -63,8 +68,9 @@ function checkWinner() {
     statusText.textContent = `Player ${currentPlayer}'s Turn`;
 }
 
-function restartGame() {
-    board = ["", "", "", "", "", "", "", "", ""];
+function restartGame(){
+
+    board = ["","","","","","","","",""];
     currentPlayer = "X";
     gameActive = true;
 
@@ -73,6 +79,7 @@ function restartGame() {
     cells.forEach(cell => {
         cell.textContent = "";
     });
+
 }
 
 cells.forEach(cell => {
